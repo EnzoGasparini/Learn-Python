@@ -23,31 +23,34 @@ def menu():
     print("")
 
 def agregar_contactos(nombre, telfono):
-    if nombre in contactos:
+    if nombre.lower() in contactos:
         print("El contacto ya existe.")
-    if len(telfono) >= 8 and telfono.isdigit():
+    elif len(telfono) >= 8 and telfono.isdigit():
         contactos[nombre.lower()] = telfono
+        print("Contacto agregado correctamente.")
     else:
         print("Teléfono inválido")
 
 
 def buscar_contactos(dato):
     if dato.lower() in contactos:
-        return dato, contactos[dato]
+        return dato, contactos[dato.lower()]
     for nombre, telefono in contactos.items():
         if dato == telefono:
             return nombre, telefono
 
 
 def ver_contactos(agenda):
-        contador = 0
-        for nombre, telfono in contactos.items():
-            contador +=1
-            print(f"{contador}.Nombre: {nombre}, Telefono: {telfono}")
-
+    contador = 0
+    for nombre, telfono in contactos.items():
+        contador += 1
+        print(f"{contador}.Nombre: {nombre.title()}, Telefono: {telfono}")
 def eliminar_contactos(dato):
     if dato.lower() in contactos:
-        del contactos[dato]
+        del contactos[dato.lower()]
+        print("Contacto eliminado correctamente.")
+    else:
+        print("Contacto no encontrado")
 
 
 
@@ -65,13 +68,14 @@ while True:
         if contacto is None:
             print("Contacto no encontrado")
         else:
-            print(contacto)
+            nombre_encontrado, telefono_encontrado = contacto
+            print(f"{nombre_encontrado.title()}: {telefono_encontrado}")
     elif opcion_menu == 3:
         if contactos == {}:
-            print("No hay contactos")
+            print("La agenda está vacía")
             continue
         ver_contactos(contactos)
     elif opcion_menu == 4:
         eliminar_contactos(input("Nombre: "))
     else:
-        print("Opcion no valida")
+        print("Opción no válida")
