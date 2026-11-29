@@ -23,7 +23,14 @@ def menu():
     print("")
 
 def agregar_contactos(nombre, telfono):
-    contactos[nombre.lower()] = telfono
+    if nombre in contactos:
+        print("El contacto ya existe.")
+    if len(telfono) >= 8 and telfono.isdigit():
+        contactos[nombre.lower()] = telfono
+    else:
+        print("Teléfono inválido")
+
+
 def buscar_contactos(dato):
     if dato.lower() in contactos:
         return dato, contactos[dato]
@@ -31,7 +38,8 @@ def buscar_contactos(dato):
         if dato == telefono:
             return nombre, telefono
 
-def ver_contactos():
+
+def ver_contactos(agenda):
         contador = 0
         for nombre, telfono in contactos.items():
             contador +=1
@@ -48,11 +56,16 @@ contactos = {}
 while True:
     menu()
     opcion_menu = int(input("Seleccione una opción para continuar: "))
+    if opcion_menu == 5:
+        break
     if opcion_menu == 1:
         agregar_contactos(input("Nombre: "), input("Telefono: "))
     elif opcion_menu == 2:
         contacto = buscar_contactos(input("Dato del contacto(Nombre o Telefono): "))
-        print(contacto)
+        if contacto is None:
+            print("Contacto no encontrado")
+        else:
+            print(contacto)
     elif opcion_menu == 3:
         if contactos == {}:
             print("No hay contactos")
@@ -60,3 +73,5 @@ while True:
         ver_contactos(contactos)
     elif opcion_menu == 4:
         eliminar_contactos(input("Nombre: "))
+    else:
+        print("Opcion no valida")
