@@ -16,6 +16,7 @@ está bien, muestra el total de la venta y descuenta el stock.
 • Cada opción va en su propia función.
 """
 
+
 precios = {"Mouse": 15000, "Teclado": 25000, "Monitor": 120000}
 stock = {"Mouse": 10, "Teclado": 3, "Monitor": 4}
 
@@ -36,7 +37,7 @@ def ver_inventario(precios, stock):
 
 
 def vender(precios, stock):
-    producto = input("Producto: ")
+    producto = input("Producto: ").lower()
 
     while True:
         try:
@@ -47,13 +48,18 @@ def vender(precios, stock):
 
     total_venta = 0
 
+    for nombre in precios:
+        if producto == nombre.lower():
+            producto = nombre
+            break
+
     if producto in precios and producto in stock:
         if cantidad > 0:
             if cantidad <= stock[producto]:
                 stock[producto] -= cantidad
                 total_venta += precios[producto] * cantidad
                 print("Venta realizada con éxito.")
-                print(f"Total de venta: ${total_venta * cantidad}")
+                print(f"Total de venta: ${total_venta}")
             else:
                 print("Stock insuficiente")
         else:
@@ -61,27 +67,58 @@ def vender(precios, stock):
     else:
         print("Producto inexistente")
 
+
 def reponer(precios, stock):
-    producto = input("Producto: ")
+    producto = input("Producto: ").lower()
+
     while True:
         try:
             cantidad = int(input("Cantidad de productos: "))
             break
         except ValueError:
             print("Debe ingresar un numero")
+
+    for nombre in precios:
+        if producto == nombre.lower():
+            producto = nombre
+            break
+
     if producto in precios and producto in stock:
-            if cantidad > 0:
-                stock[producto] += cantidad
-                print("Se han cargado los productos al stock")
-            else:
-                print("Debe ingresar un numero valido")
+        if cantidad > 0:
+            stock[producto] += cantidad
+            print("Se han cargado los productos al stock")
+        else:
+            print("Cantidad inválida")
     else:
         print("Producto inexistente")
 
+
 def low_stock(stock):
-    for cantidad in stock:
-        if stock[cantidad] < 5:
-            print(f"El producto {cantidad} tiene un stock bajo de {stock[cantidad]} items en deposito.")
+    for producto in stock:
+        if stock[producto] < 5:
+            print(f"El producto {producto} tiene un stock bajo de {stock[producto]} items en deposito.")
 
 
+while True:
+    menu()
+
+    while True:
+        try:
+            eleccion_menu = int(input("Elija una opción para continuar: "))
+            break
+        except ValueError:
+            print("Debe ingresar un numero")
+
+    if eleccion_menu == 5:
+        break
+    elif eleccion_menu == 1:
+        ver_inventario(precios, stock)
+    elif eleccion_menu == 2:
+        vender(precios, stock)
+    elif eleccion_menu == 3:
+        reponer(precios, stock)
+    elif eleccion_menu == 4:
+        low_stock(stock)
+    else:
+        print("Opción invalida")
 
